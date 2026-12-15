@@ -1,13 +1,13 @@
 cask "versatiles-studio" do
-  version "0.9.0"
+  version "0.10.0"
 
   on_arm do
-    sha256 "1ade7b23b23eb64e6feeea145ab3e2b1251e338af8c63299230de8dbb6392e8e"
+    sha256 "40ea1a3321205e75980ef105553790292194fce9331dccdd5b090509275eaf38"
 
     url "https://github.com/versatiles-org/versatiles-studio/releases/download/v#{version}/VersaTiles-Studio_#{version}_aarch64.dmg"
   end
   on_intel do
-    sha256 "be6b1c322772e82c1da0782314a064438a78294a0feb5ffbc558f206b80f9fd6"
+    sha256 "46db89c5fda105a9227bb6773f875663fc2439794cbb16450a832ea68491a9a4"
 
     url "https://github.com/versatiles-org/versatiles-studio/releases/download/v#{version}/VersaTiles-Studio_#{version}_x64.dmg"
   end
