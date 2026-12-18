@@ -5,23 +5,23 @@ class VersatilesGlyphs < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.12.0/aarch64-apple-darwin.tar.gz"
-      sha256 "2405df1b23f40ae193888a031d8c87287993c34ace32a172610469225d84d464"
+      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.13.0/aarch64-apple-darwin.tar.gz"
+      sha256 "00e09136c70769e4133640983cb7738d11b7f15868b46a4e59dddfbaa669bfab"
     end
     on_intel do
-      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.12.0/x86_64-apple-darwin.tar.gz"
-      sha256 "b8258eda48a3029d5e81747cf673c22eb1b55ef90901c172e9d11d48095c93ff"
+      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.13.0/x86_64-apple-darwin.tar.gz"
+      sha256 "37b8c23380c7e0e50c84f3deb896cd81cf614c0f55bf502912559f0428a7de8e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.12.0/aarch64-unknown-linux-musl.tar.gz"
-      sha256 "e499722575518337b7629a02dc26422e66a316bedb691812d82afb6b3e61a39b"
+      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.13.0/aarch64-unknown-linux-musl.tar.gz"
+      sha256 "b62b08e0f446e6ffecc7342c4188da71ac2b129973f754d029c6059731301a5e"
     end
     on_intel do
-      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.12.0/x86_64-unknown-linux-musl.tar.gz"
-      sha256 "a229da7252f04684b1379c64ced0d75fdfe0bbce4e105f67c7d96ef890ce373d"
+      url "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v0.13.0/x86_64-unknown-linux-musl.tar.gz"
+      sha256 "89fece849289ef1b401bf6f6191f08eb5787125778ad58b5ce1b414748ec3862"
     end
   end
 
