@@ -2,10 +2,10 @@
 #
 # Regenerates Formula/versatiles-glyphs.rb from the latest versatiles-glyphs-rs release.
 #
-# Built like bin/make_cask.sh rather than bin/make_formula.sh: assets are looked up in the release
+# Built like bin/make_cask.sh and bin/make_formula.sh: assets are looked up in the release
 # and checksums come from the API's `digest` field, so nothing is downloaded.
 #
-# Unlike the versatiles formula, this one also covers Linux. The release ships static musl builds,
+# Linux is covered as well as macOS. The release ships static musl builds,
 # which run on any distribution Homebrew does, so there is no glibc version to get wrong.
 
 set -euo pipefail
