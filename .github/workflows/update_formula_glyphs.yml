@@ -2,30 +2,78 @@ name: Update Homebrew Formula versatiles-glyphs
 
 # Separate from update_formula.yml for the same reason update_cask.yml is: each workflow follows one
 # release. This one is triggered by versatiles-glyphs-rs when it publishes.
+#
+# Like update_formula.yml, it pushes the formula only after it has been tested on every platform.
 
 on:
   repository_dispatch:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+# One run at a time, so an older run can't overwrite the formula of a newer one.
+concurrency:
+  group: update-formula-versatiles-glyphs-${{ github.ref }}
 
 jobs:
   make_formula:
     name: Make Formula
     runs-on: ubuntu-latest
-
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - name: make formula
         run: ./bin/make_formula_glyphs.sh
+      - name: check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- Formula/versatiles-glyphs.rb)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "no changes"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          name: formula-versatiles-glyphs
+          path: Formula/versatiles-glyphs.rb
+          if-no-files-found: error
+
+  test:
+    name: Test
+    needs: make_formula
+    if: needs.make_formula.outputs.changed == 'true'
+    uses: ./.github/workflows/test_formula.yml
+    with:
+      formula: versatiles-glyphs
+      artifact: formula-versatiles-glyphs
+
+  publish:
+    name: Publish
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The branch and not the commit that started the run: another update may have been pushed since.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula-versatiles-glyphs
+          path: Formula
       - name: commit and push
         shell: bash
         run: |
           git config --global user.name 'Michael Kreil'
           git config --global user.email 'github@michael-kreil.de'
           if [ -n "$(git status --porcelain)" ]; then
-            git add Formula
+            git add Formula/versatiles-glyphs.rb
             git commit -m "update formula versatiles-glyphs automatically"
             git push
           else

@@ -1,0 +1,82 @@
+name: Test Homebrew Formulas
+
+# Installs and tests the formulas on every platform they support.
+#
+# The update workflows call this before they push a regenerated formula, passing it as an artifact.
+# They can't rely on the `push` trigger below: GitHub starts no workflows for pushes made with the
+# default GITHUB_TOKEN, and by then users could already install the formula.
+
+on:
+  workflow_call:
+    inputs:
+      formula:
+        description: Name of the formula to test
+        type: string
+        required: true
+      artifact:
+        description: Artifact with the regenerated formula file
+        type: string
+        required: true
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - 'Formula/**'
+      - 'bin/make_formula*.sh'
+      - '.github/workflows/*formula*.yml'
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  # The test job installs the committed formulas. This makes sure that they are what the generators
+  # write, so a change to a generator is tested too.
+  generators:
+    name: Formulas match their generators
+    if: ${{ !inputs.artifact }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./bin/make_formula.sh
+      - run: ./bin/make_formula_glyphs.sh
+      - name: compare with the committed formulas
+        run: |
+          if ! git diff --exit-code -- Formula; then
+            echo "::error::Formula/ differs from what bin/ generates. Run the generators and commit the result. Right after a release, wait for the update workflow instead."
+            exit 1
+          fi
+
+  test:
+    name: ${{ matrix.formula }} on ${{ matrix.platform.name }}
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        formula: ${{ fromJSON(inputs.formula && format('["{0}"]', inputs.formula) || '["versatiles", "versatiles-glyphs"]') }}
+        platform:
+          - { name: Linux x86_64, runner: ubuntu-latest }
+          - { name: Linux arm64, runner: ubuntu-24.04-arm }
+          - { name: macOS x86_64, runner: macos-26-intel }
+          - { name: macOS arm64, runner: macos-latest }
+    env:
+      FORMULA: versatiles-org/versatiles/${{ matrix.formula }}
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      # Also checks out this repository, links it as the tap and trusts it.
+      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+        with:
+          stable: true
+      - name: use the regenerated formula
+        if: ${{ inputs.artifact }}
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.artifact }}
+          path: Formula
+      - run: brew style "$FORMULA"
+      - run: brew install "$FORMULA"
+      - run: brew test "$FORMULA"

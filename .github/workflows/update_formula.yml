@@ -1,30 +1,79 @@
 name: Update Homebrew Formula
 
+# Generates the formula, tests it on every platform and only then pushes it, because users get it as
+# soon as it is on `main`. If a test fails, the previous formula stays in place.
+
 on:
   repository_dispatch:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+# One run at a time, so an older run can't overwrite the formula of a newer one.
+concurrency:
+  group: update-formula-versatiles-${{ github.ref }}
 
 jobs:
   make_formula:
     name: Make Formula
     runs-on: ubuntu-latest
-
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - name: make formula
         run: ./bin/make_formula.sh
+      - name: check for changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- Formula/versatiles.rb)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "no changes"
+          fi
+      - uses: actions/upload-artifact@v7
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          name: formula-versatiles
+          path: Formula/versatiles.rb
+          if-no-files-found: error
+
+  test:
+    name: Test
+    needs: make_formula
+    if: needs.make_formula.outputs.changed == 'true'
+    uses: ./.github/workflows/test_formula.yml
+    with:
+      formula: versatiles
+      artifact: formula-versatiles
+
+  publish:
+    name: Publish
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The branch and not the commit that started the run: another update may have been pushed since.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula-versatiles
+          path: Formula
       - name: commit and push
+        shell: bash
         run: |
           git config --global user.name 'Michael Kreil'
           git config --global user.email 'github@michael-kreil.de'
           if [ -n "$(git status --porcelain)" ]; then
-            git add Formula
+            git add Formula/versatiles.rb
             git commit -m "update formula automatically"
             git push
           else
             echo "no changes"
           fi
-        shell: bash

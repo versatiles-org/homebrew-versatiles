@@ -50,3 +50,7 @@ None of these files is edited by hand. `bin/make_formula.sh`, `bin/make_formula_
 `bin/make_cask.sh` each read the latest release of their own repository — asset names, versions and
 checksums — and rewrite `Formula/` or `Casks/`.
 Each source repository triggers the matching workflow here when it publishes a release.
+
+The two formula workflows install and test a new formula on Linux and macOS, on arm64 and x86_64, and
+push it only if every test passes (`.github/workflows/test_formula.yml`). If one fails, the previous
+formula stays in place.
