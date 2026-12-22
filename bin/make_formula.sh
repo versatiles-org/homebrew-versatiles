@@ -34,8 +34,8 @@ sha_mac_int=$(digest_of "versatiles-macos-x86_64.tar.gz")
 sha_linux_arm=$(digest_of "versatiles-linux-musl-aarch64.tar.gz")
 sha_linux_int=$(digest_of "versatiles-linux-musl-x86_64.tar.gz")
 
-# The formula needs its explicit `version`: from these asset names Homebrew would guess "64" (aarch64)
-# or "86.64" (x86_64).
+# The formula needs its explicit `version`: some Homebrew versions guess a wrong one from these asset
+# names, such as "64" or "86.64" (4.6.20).
 mkdir -p Formula
 cat <<_EOT_ >Formula/versatiles.rb
 class Versatiles < Formula

@@ -34,11 +34,14 @@ sha_mac_int=$(digest_of "x86_64-apple-darwin.tar.gz")
 sha_linux_arm=$(digest_of "aarch64-unknown-linux-musl.tar.gz")
 sha_linux_int=$(digest_of "x86_64-unknown-linux-musl.tar.gz")
 
+# The formula needs its explicit `version`: some Homebrew versions guess a wrong one from these asset
+# names, such as "64-unknown-linux-musl" (4.6.20).
 mkdir -p Formula
 cat <<_EOT_ >Formula/versatiles-glyphs.rb
 class VersatilesGlyphs < Formula
   desc "Generate SDF glyphs from fonts for MapLibre"
   homepage "https://github.com/${repo}"
+  version "${version}"
   license "Unlicense"
 
   on_macos do

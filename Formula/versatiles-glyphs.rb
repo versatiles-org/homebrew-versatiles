@@ -1,6 +1,7 @@
 class VersatilesGlyphs < Formula
   desc "Generate SDF glyphs from fonts for MapLibre"
   homepage "https://github.com/versatiles-org/versatiles-glyphs-rs"
+  version "0.13.0"
   license "Unlicense"
 
   on_macos do
