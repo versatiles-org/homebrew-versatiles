@@ -1,28 +1,28 @@
 class Versatiles < Formula
   desc "Toolbox for converting, checking and serving map tiles in various formats"
   homepage "https://github.com/versatiles-org/versatiles-rs"
-  version "5.20.0"
+  version "5.21.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.20.0/versatiles-macos-aarch64.tar.gz"
-      sha256 "360ea4fde6636700fc30ed65f2a1e21bb92bb04d266552b51d22b6328c23d911"
+      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.21.0/versatiles-macos-aarch64.tar.gz"
+      sha256 "1cb86d8faf0a8b1d2808aeaaa84cc90524ece4ed03504d45b53592ce56a9e339"
     end
     on_intel do
-      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.20.0/versatiles-macos-x86_64.tar.gz"
-      sha256 "f285a1009e655f0c398c4d26d448ff89c4c28a73c38d7a5bed0307b1024d1b21"
+      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.21.0/versatiles-macos-x86_64.tar.gz"
+      sha256 "8d4fe9e22eeed52cf0abf594cfa039aba5f2dd7bb023d06378ddb6ded95b7417"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.20.0/versatiles-linux-musl-aarch64.tar.gz"
-      sha256 "bbeba72e4967dc5dc1413c9a33dabd03c7e5c526908c0a09a1be4cf0b585261d"
+      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.21.0/versatiles-linux-musl-aarch64.tar.gz"
+      sha256 "157f3c11a9ac423d8381476d3a96f4797e7c05e3abac03e3c404c94bdc277187"
     end
     on_intel do
-      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.20.0/versatiles-linux-musl-x86_64.tar.gz"
-      sha256 "b36212cef245d926e9d01fec7faed78319baa2694408b3e967ce5d361af446fb"
+      url "https://github.com/versatiles-org/versatiles-rs/releases/download/v5.21.0/versatiles-linux-musl-x86_64.tar.gz"
+      sha256 "947089135945b847e0b8f7f4177e0c234a7eb25a489241dacfd48a0d3f7765fa"
     end
   end
 
