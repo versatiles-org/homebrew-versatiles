@@ -1,0 +1,38 @@
+name: Retry Formula Update
+
+# Runs the failed jobs of a formula update again if GitHub had no runner for them. Without this, the
+# update would stop there and users would keep getting the previous version until someone notices.
+# bin/retry_lost_runners.sh says when exactly.
+#
+# This works because an app starts the updates. GitHub would not start this workflow after a run that
+# was started with the default GITHUB_TOKEN. It reads this trigger from the default branch only.
+
+on:
+  workflow_run:
+    workflows:
+      - Update Homebrew Formula
+      - Update Homebrew Formula versatiles-glyphs
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    name: Retry jobs without a runner
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # runs the failed jobs again
+      checks: read # reads why a job failed
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: run lost jobs again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: ./bin/retry_lost_runners.sh "$RUN_ID"

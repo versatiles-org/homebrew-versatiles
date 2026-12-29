@@ -53,4 +53,5 @@ Each source repository triggers the matching workflow here when it publishes a r
 
 The two formula workflows install and test a new formula on Linux and macOS, on arm64 and x86_64, and
 push it only if every test passes (`.github/workflows/test_formula.yml`). If one fails, the previous
-formula stays in place.
+formula stays in place. If GitHub had no runner for a test, `.github/workflows/retry.yml` runs it again,
+up to three times.
