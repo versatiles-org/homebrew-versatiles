@@ -68,7 +68,7 @@ jobs:
       HOMEBREW_NO_INSTALL_CLEANUP: 1
     steps:
       # Also checks out this repository, links it as the tap and trusts it.
-      - uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # main
         with:
           stable: true
       - name: use the regenerated formula
